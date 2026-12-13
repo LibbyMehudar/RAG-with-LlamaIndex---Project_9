@@ -1,11 +1,19 @@
-"""Stage B: the RAG pipeline as an event-driven LlamaIndex Workflow.
+"""Stages B + C: the RAG pipeline as an event-driven LlamaIndex Workflow,
+with a router between semantic search and the structured knowledge base.
 
 Flow:
 
     StartEvent
        │
     validate_input ──(invalid)──────────────────────────────► StopEvent
-       │ QueryEvent
+       │ RouteEvent
+    route (LLMSingleSelector)
+       │                    └── StructuredQueryEvent
+       │                          structured_query (LLM -> filter -> run on JSON)
+       │                             │ (no items) ── QueryEvent ──► semantic path
+       │                             │ StructuredResultEvent
+       │                          structured_answer ──────────────► StopEvent
+       │ QueryEvent  (semantic path)
     retrieve
        │ RetrievedEvent
     rerank
@@ -23,6 +31,8 @@ from __future__ import annotations
 
 from llama_index.core.llms import ChatMessage
 from llama_index.core.schema import NodeWithScore
+from llama_index.core.selectors import LLMSingleSelector
+from llama_index.core.tools import ToolMetadata
 from llama_index.core.workflow import (
     Context,
     Event,
@@ -41,6 +51,13 @@ from .rag import (
     get_synthesizer,
     postprocess,
 )
+from .structured_query import (
+    StructuredQuery,
+    answer_from_items,
+    format_item_sources,
+    generate_query,
+    run_query,
+)
 
 MIN_QUESTION_CHARS = 3
 MAX_QUESTION_CHARS = 1000
@@ -55,11 +72,25 @@ NO_ANSWER = "לא נמצא מידע רלוונטי בתיעוד של הפרוי�
 
 class RAGState(BaseModel):
     question: str = ""
+    route: str = ""  # "semantic" / "structured" / "structured->semantic"
     rewrites: int = 0
     queries_tried: list[str] = Field(default_factory=list)
 
 
 # ---------- Events: the data passed from one step to the next ----------
+
+
+class RouteEvent(Event):
+    question: str
+
+
+class StructuredQueryEvent(Event):
+    question: str
+
+
+class StructuredResultEvent(Event):
+    query: StructuredQuery
+    found: list[dict]  # matching items ("items" is a reserved Event attribute)
 
 
 class QueryEvent(Event):
@@ -98,6 +129,27 @@ REWRITE_PROMPT = (
 )
 
 
+ROUTE_CHOICES = [
+    ToolMetadata(
+        name="semantic",
+        description=(
+            "Semantic search over the documentation text. Best for 'how', 'why', "
+            "'explain', 'what does X do' questions about one specific topic."
+        ),
+    ),
+    ToolMetadata(
+        name="structured",
+        description=(
+            "A structured table of items extracted from the docs: decisions, rules, "
+            "warnings (sensitive areas / limitations) and changes, each with tool, file "
+            "and date. Best for questions that ask for a full LIST of such items, "
+            "for the most recent / current version, for a time range "
+            "('last week', 'this month'), or for counting / comparing between tools."
+        ),
+    ),
+]
+
+
 def merge_nodes(*groups: list[NodeWithScore]) -> list[NodeWithScore]:
     """Union of node lists, keeping the highest score per node, best first."""
     best: dict[str, NodeWithScore] = {}
@@ -113,7 +165,7 @@ class RAGWorkflow(Workflow):
     @step
     async def validate_input(
         self, ctx: Context[RAGState], ev: StartEvent
-    ) -> QueryEvent | StopEvent:
+    ) -> RouteEvent | StopEvent:
         question = (ev.get("question") or "").strip()
         if len(question) < MIN_QUESTION_CHARS:
             return StopEvent(result="נא לכתוב שאלה (לפחות כמה מילים).")
@@ -124,7 +176,60 @@ class RAGWorkflow(Workflow):
         async with ctx.store.edit_state() as state:
             state.question = question
             state.queries_tried = [question]
-        return QueryEvent(query=question)
+        return RouteEvent(question=question)
+
+    # ---------- Stage C: routing + structured path ----------
+
+    @step
+    async def route(
+        self, ctx: Context[RAGState], ev: RouteEvent
+    ) -> QueryEvent | StructuredQueryEvent:
+        selector = LLMSingleSelector.from_defaults(llm=get_llm())
+        result = await selector.aselect(ROUTE_CHOICES, query=ev.question)
+        choice = ROUTE_CHOICES[result.ind].name
+        async with ctx.store.edit_state() as state:
+            state.route = choice
+        if choice == "structured":
+            return StructuredQueryEvent(question=ev.question)
+        return QueryEvent(query=ev.question)
+
+    @step
+    async def structured_query(
+        self, ctx: Context[RAGState], ev: StructuredQueryEvent
+    ) -> StructuredResultEvent | QueryEvent:
+        try:
+            query = await generate_query(ev.question)
+            items = run_query(query)
+        except (FileNotFoundError, ValueError):
+            # no extracted.json yet, or the LLM did not return a valid filter
+            query, items = None, []
+
+        if not items:
+            # Validation: nothing matched -> fall back to semantic search
+            async with ctx.store.edit_state() as state:
+                state.route = "structured->semantic"
+            return QueryEvent(query=ev.question)
+        return StructuredResultEvent(query=query, found=items)
+
+    @step
+    async def structured_answer(
+        self, ctx: Context[RAGState], ev: StructuredResultEvent
+    ) -> StopEvent:
+        state = await ctx.store.get_state()
+        text = await answer_from_items(state.question, ev.found)
+        if not text:
+            return StopEvent(result=NO_ANSWER)
+        filters = ev.query.model_dump(exclude_defaults=True)
+        return StopEvent(
+            result=(
+                f"{text}\n\n"
+                f"🗂️ *נתיב: שליפה מובנית מ-extracted.json · סינון: `{filters}` · "
+                f"{len(ev.found)} פריטים*\n\n"
+                f"**מקורות:**\n{format_item_sources(ev.found)}"
+            )
+        )
+
+    # ---------- Semantic path (stage B) ----------
 
     @step
     async def retrieve(self, ev: QueryEvent) -> RetrievedEvent:
@@ -189,6 +294,10 @@ class RAGWorkflow(Workflow):
             parts.append(
                 "⚠️ *רמת הביטחון בתשובה נמוכה: המקורות שנמצאו קשורים לשאלה רק באופן חלקי.*"
             )
+        if state.route == "structured->semantic":
+            parts.append("🔎 *נתיב: לא נמצאו פריטים מובנים, בוצע חיפוש סמנטי*")
+        else:
+            parts.append("🔎 *נתיב: חיפוש סמנטי*")
         if len(state.queries_tried) > 1:
             parts.append("🔁 *חיפוש נוסף:* " + " | ".join(state.queries_tried[1:]))
         parts.append("**מקורות:**\n" + format_sources(ev.nodes))

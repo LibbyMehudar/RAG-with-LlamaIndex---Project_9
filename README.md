@@ -79,3 +79,35 @@ Steps: `validate_input → retrieve → rerank → evaluate → (rewrite_query �
 - State (`RAGState`, typed): original question, rewrite counter, queries tried.
 
 Design discussion (steps, LLM vs. code, State vs. Event): [docs/workflow-design.md](docs/workflow-design.md).
+
+## Stage C — Data extraction + routing
+
+### Extraction — `extract.py`
+
+```bash
+uv run extract.py      # ~2 minutes (trial key: 7s between LLM calls)
+```
+
+- Schema (`schema.py`): `decisions`, `rules`, `warnings`, `changes`. Every item has
+  `id`, `source` (`tool`, `file`, `anchor` = heading, `line_range`), `observed_at`, `tags`.
+- One structured-extraction call per file (`llm.structured_predict` with a Pydantic model,
+  JSON mode — Cohere function calling fails on nested lists).
+- `observed_at` = a date stated in the section, otherwise the file's last-modified date.
+  `line_range` is computed in code from the heading, not by the LLM.
+- Output: `data/extracted.json` (with `schema_version`, `generated_at`, and every source file
+  with `last_modified` and `sha256` hash).
+
+### Routing (in the workflow)
+
+`validate_input → route → semantic path (stage B) | structured path`
+
+- **route** — `LLMSingleSelector` picks `semantic` (how / why / explain) or `structured`
+  (full lists, most recent version, time ranges, counting).
+- **structured_query** — the LLM turns the question into a `StructuredQuery` filter
+  (item types, tool, keywords, tags, since/until, severity, change type, latest only);
+  the filter runs in plain Python on the JSON.
+  If nothing matches (or the filter is invalid) → fallback to the semantic path.
+- **structured_answer** — the LLM answers from the matching items only, with ids, files
+  and line ranges as sources.
+
+Every answer shows which route was used.

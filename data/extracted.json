@@ -1,0 +1,2067 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-13T20:09:45+02:00",
+  "sources": [
+    {
+      "tool": "claude",
+      "root_path": "C:/Libby School/AI Malka Brook/Project_2",
+      "files": [
+        {
+          "path": "CLAUDE.md",
+          "last_modified": "2026-12-09T22:53:29+02:00",
+          "hash": "sha256:da171d3b85ae820ac17ff26c4b4783209d84cc95d27a9b9cc0fe4f8214c68f3d"
+        },
+        {
+          "path": "docs/claude/architecture.md",
+          "last_modified": "2026-12-09T21:34:37+02:00",
+          "hash": "sha256:25b66420b0e7d3571c0a7e9e4bb07e796eed74856b5c8e665c66112f003cbc0d"
+        },
+        {
+          "path": "docs/claude/decisions.md",
+          "last_modified": "2026-12-09T21:34:37+02:00",
+          "hash": "sha256:41d0f604112e951b90bfae2c75556fb065db18ebdfeb5ec967021230b71d401b"
+        },
+        {
+          "path": "docs/claude/dev-log.md",
+          "last_modified": "2026-12-09T22:54:00+02:00",
+          "hash": "sha256:b612383ce71751074e9a9a7f38697307ec16dea7a0c19305e1bb0957538e5785"
+        },
+        {
+          "path": "docs/claude/usage.md",
+          "last_modified": "2026-12-09T21:34:37+02:00",
+          "hash": "sha256:515b80a120bc7be0ec938abc8c16f30b7b221688be04d76b7d559f527364ead9"
+        }
+      ]
+    },
+    {
+      "tool": "copilot",
+      "root_path": "C:/Libby School/AI Malka Brook/Project_2",
+      "files": [
+        {
+          "path": ".github/copilot-instructions.md",
+          "last_modified": "2026-12-09T21:35:05+02:00",
+          "hash": "sha256:81c1538eac0ae35e9838363424c2e8d480cb1cb4d6dfac7507cfb4ed5b813154"
+        },
+        {
+          "path": "docs/copilot/dev-log.md",
+          "last_modified": "2026-12-09T22:54:00+02:00",
+          "hash": "sha256:fca541b1a63922faf370f0ebe46ed0ac7437b66bcb507bb36ca3a28999504cf7"
+        },
+        {
+          "path": "docs/copilot/feature-export.md",
+          "last_modified": "2026-12-09T21:35:05+02:00",
+          "hash": "sha256:a56da2d635ecb6f5cce3ba8437a5dd24a4623da329bd7c7d40147da5220a2426"
+        },
+        {
+          "path": "docs/copilot/review.md",
+          "last_modified": "2026-12-09T21:35:06+02:00",
+          "hash": "sha256:d67945b78ddf251020e697a4f455e69e9ea5943475b1692dcd2d822479ee3372"
+        },
+        {
+          "path": "docs/copilot/testing.md",
+          "last_modified": "2026-12-09T22:54:00+02:00",
+          "hash": "sha256:4890619e1581dda8e1dc73c712a13f44dedea4a9718a37e0645e428a7571d1e1"
+        }
+      ]
+    }
+  ],
+  "items": {
+    "decisions": [
+      {
+        "id": "dec-001",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/architecture.md",
+          "anchor": "סקירה כללית",
+          "line_range": [
+            5,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "architecture",
+          "testing",
+          "storage"
+        ],
+        "title": "Three-layer architecture",
+        "summary": "The application is divided into three layers (CLI, service, storage) to enable independent testing and component replacement."
+      },
+      {
+        "id": "dec-002",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/architecture.md",
+          "anchor": "פורמט קובץ הנתונים",
+          "line_range": [
+            42,
+            65
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "money",
+          "storage"
+        ],
+        "title": "Decimal strings for amounts",
+        "summary": "Expense amounts are stored as decimal strings to avoid floating-point precision issues."
+      },
+      {
+        "id": "dec-003",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/architecture.md",
+          "anchor": "תיאור המודולים",
+          "line_range": [
+            66,
+            67
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "models",
+          "immutability"
+        ],
+        "title": "Frozen dataclass for Expense",
+        "summary": "The Expense dataclass is frozen to prevent accidental modification after creation."
+      },
+      {
+        "id": "dec-004",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/architecture.md",
+          "anchor": "תיאור המודולים",
+          "line_range": [
+            66,
+            67
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "safety"
+        ],
+        "title": "Atomic file writing",
+        "summary": "Data files are written atomically using a temporary file and os.replace to prevent corruption."
+      },
+      {
+        "id": "dec-005",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "1. ספריית CLI: `argparse` מהספרייה הסטנדרטית",
+          "line_range": [
+            7,
+            18
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "dependencies"
+        ],
+        "title": "ספריית CLI: `argparse` מהספרייה הסטנדרטית",
+        "summary": "שימוש ב-`argparse` לתמיכה בתת-פקודות, המרת טיפוסים והודעות עזרה אוטומטיות ללא תלות חיצונית."
+      },
+      {
+        "id": "dec-006",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "2. סכומים ב-`Decimal` ושמירתם כמחרוזת",
+          "line_range": [
+            19,
+            30
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "money",
+          "storage"
+        ],
+        "title": "סכומים ב-`Decimal` ושמירתם כמחרוזת",
+        "summary": "שימוש ב-`decimal.Decimal` לסכומים, מעוגלים לשתי ספרות אחרי הנקודה, ושמירתם כמחרוזת ב-JSON למניעת שגיאות עיגול."
+      },
+      {
+        "id": "dec-007",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "3. מבנה קובץ: אובייקט עם `next_id`, ולא רשימה פשוטה",
+          "line_range": [
+            31,
+            42
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "ids"
+        ],
+        "title": "מבנה קובץ: אובייקט עם `next_id`, ולא רשימה פשוטה",
+        "summary": "שמירת הקובץ כמבנה עם `next_id` ו-`expenses` למניעת מחזור מזהה לאחר מחיקה ולהרחבות עתידיות."
+      },
+      {
+        "id": "dec-008",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "4. כתיבה אטומית לקובץ",
+          "line_range": [
+            43,
+            50
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "safety"
+        ],
+        "title": "כתיבה אטומית לקובץ",
+        "summary": "כתיבה לקובץ זמני וביצוע `os.replace` להבטחת שלמות הקובץ במקרה של הפסקה פתאומית."
+      },
+      {
+        "id": "dec-009",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "5. קובץ פגום: שגיאה ברורה ולא דריסה",
+          "line_range": [
+            51,
+            58
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "safety"
+        ],
+        "title": "קובץ פגום: שגיאה ברורה ולא דריסה",
+        "summary": "זריקת `StorageError` במקרה של JSON לא תקין ומניעת דריסת הקובץ הקיים."
+      },
+      {
+        "id": "dec-010",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "6. הפרדה לשלוש שכבות (CLI / service / storage)",
+          "line_range": [
+            59,
+            66
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "architecture",
+          "testing"
+        ],
+        "title": "הפרדה לשלוש שכבות (CLI / service / storage)",
+        "summary": "הפרדת ה-CLI, השירות והאחסון לשכבות נפרדות לשיפור הבדיקות, החלפת אחסון והוספת ממשקים עתידיים."
+      },
+      {
+        "id": "dec-011",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "7. `run(argv) -> int` נפרד מ-`main()`",
+          "line_range": [
+            67,
+            74
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "testing"
+        ],
+        "title": "`run(argv) -> int` נפרד מ-`main()`",
+        "summary": "הפרדת הלוגיקה של ה-CLI ל-`run` שמחזירה קוד יציאה, ו-`main` רק קורא ל-`sys.exit` להקלת הבדיקות."
+      },
+      {
+        "id": "dec-012",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "8. קובץ נתונים ניתן להגדרה (`--file` ו-`EXPENSES_FILE`)",
+          "line_range": [
+            75,
+            84
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "cli"
+        ],
+        "title": "קובץ נתונים ניתן להגדרה (`--file` ו-`EXPENSES_FILE`)",
+        "summary": "אפשרות להגדיר את קובץ הנתונים דרך דגל או משתנה סביבה, עם ברירת מחדל ל-`data/expenses.json`."
+      },
+      {
+        "id": "dec-013",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "9. נרמול קטגוריות לאותיות קטנות",
+          "line_range": [
+            85,
+            92
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "data",
+          "cli"
+        ],
+        "title": "נרמול קטגוריות לאותיות קטנות",
+        "summary": "שמירת קטגוריות באותיות קטנות למניעת פיצול קטגוריות בגלל הבדלי גודל אותיות."
+      },
+      {
+        "id": "dec-014",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "10. ניהול עם `uv` ומבנה `src/`",
+          "line_range": [
+            93,
+            100
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "dependencies",
+          "testing"
+        ],
+        "title": "ניהול עם `uv` ומבנה `src/`",
+        "summary": "שימוש ב-`uv` לניהול תלות וגרסת פייתון, ומבנה `src/` להבחנת קוד מבדיקות."
+      },
+      {
+        "id": "dec-015",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "11. פלט ושמות באנגלית",
+          "line_range": [
+            101,
+            108
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "i18n"
+        ],
+        "title": "פלט ושמות באנגלית",
+        "summary": "שימוש באנגלית בשמות קוד, הודעות שגיאה ופלט ה-CLI למניעת בעיות תצוגה של עברית בטרמינלים."
+      },
+      {
+        "id": "dec-016",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "12. סינון לפי טווח תאריכים וייצוא CSV בשכבת ה-CLI",
+          "line_range": [
+            109,
+            117
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "csv"
+        ],
+        "title": "סינון לפי טווח תאריכים וייצוא CSV בשכבת ה-CLI",
+        "summary": "הוספת סינון לפי טווח תאריכים וייצוא CSV בשכבת ה-CLI ללא תלות זמן ריצה נוספת."
+      },
+      {
+        "id": "dec-017",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/dev-log.md",
+          "anchor": "שלב 1: בדיקת הסביבה",
+          "line_range": [
+            9,
+            17
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "python",
+          "tools",
+          "environment"
+        ],
+        "title": "Use uv for Python version management",
+        "summary": "uv will manage the Python version, avoiding manual installation and ensuring consistency across developer environments."
+      },
+      {
+        "id": "dec-018",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/dev-log.md",
+          "anchor": "שלב 4: כתיבת שכבת המודל (`models.py`)",
+          "line_range": [
+            33,
+            36
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "money",
+          "storage",
+          "json"
+        ],
+        "title": "Store amounts as strings in JSON",
+        "summary": "Expense amounts will be stored as strings in the JSON file to preserve precision and avoid floating-point issues."
+      },
+      {
+        "id": "dec-019",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "money",
+          "models"
+        ],
+        "title": "Use Decimal for monetary values",
+        "summary": "Monetary values must remain `Decimal`; never introduce `float` arithmetic for money to avoid precision issues."
+      },
+      {
+        "id": "dec-020",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "json"
+        ],
+        "title": "Atomic writes for JSON storage",
+        "summary": "Preserve the atomic-write behavior in `storage.py` to ensure data integrity during writes."
+      },
+      {
+        "id": "dec-021",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "errors"
+        ],
+        "title": "Explicit StorageError handling",
+        "summary": "Explicitly handle `StorageError` in `storage.py` to manage storage-related issues gracefully."
+      },
+      {
+        "id": "dec-022",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "service",
+          "cli"
+        ],
+        "title": "Service layer constraints",
+        "summary": "The service layer must not print, parse CLI arguments, or access JSON directly to maintain separation of concerns."
+      },
+      {
+        "id": "dec-023",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "errors"
+        ],
+        "title": "Explicit failure handling in CLI",
+        "summary": "Keep expected failures explicit in `cli.py` and do not catch broad `Exception` to ensure clear error reporting."
+      },
+      {
+        "id": "dec-024",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "storage"
+        ],
+        "title": "Test isolation",
+        "summary": "Use existing fixtures and `tmp_path` in tests; never read or write the real `data/` directory to ensure test isolation."
+      },
+      {
+        "id": "dec-025",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/feature-export.md",
+          "anchor": "Purpose",
+          "line_range": [
+            3,
+            9
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "csv",
+          "dependencies"
+        ],
+        "title": "Use existing JSON store and Python standard library for CSV export",
+        "summary": "The feature uses the existing JSON store and the Python standard library to avoid adding runtime dependencies and to ensure compatibility with the existing system."
+      },
+      {
+        "id": "dec-026",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/feature-export.md",
+          "anchor": "Implementation boundaries",
+          "line_range": [
+            74,
+            84
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "csv",
+          "schema",
+          "maintenance"
+        ],
+        "title": "Limit CSV columns to current Expense fields",
+        "summary": "CSV columns and serialization are deliberately limited to the five current expense fields to maintain simplicity and avoid unintended changes if the Expense schema evolves."
+      },
+      {
+        "id": "dec-027",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/review.md",
+          "anchor": "Positive findings",
+          "line_range": [
+            12,
+            31
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "architecture",
+          "testing"
+        ],
+        "title": "Clear layering",
+        "summary": "Separated responsibilities into `cli.py`, `service.py`, and `storage.py` for distinct concerns, enhancing testability and maintainability."
+      },
+      {
+        "id": "dec-028",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/review.md",
+          "anchor": "Positive findings",
+          "line_range": [
+            12,
+            31
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "money",
+          "storage"
+        ],
+        "title": "Exact money representation",
+        "summary": "Used `Decimal` for amounts and serialized as strings to avoid binary floating-point persistence errors."
+      },
+      {
+        "id": "dec-029",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/review.md",
+          "anchor": "Positive findings",
+          "line_range": [
+            12,
+            31
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage"
+        ],
+        "title": "Atomic JSON replacement",
+        "summary": "Implemented `JsonStorage.save` to write a temporary file and replace the data file atomically, reducing partial write risks."
+      },
+      {
+        "id": "dec-030",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/review.md",
+          "anchor": "Positive findings",
+          "line_range": [
+            12,
+            31
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "ids",
+          "storage"
+        ],
+        "title": "Monotonic IDs",
+        "summary": "Persisted `next_id` to prevent reused IDs after deletion, ensuring uniqueness in normal operation."
+      },
+      {
+        "id": "dec-031",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/review.md",
+          "anchor": "Positive findings",
+          "line_range": [
+            12,
+            31
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "errors",
+          "cli"
+        ],
+        "title": "Explicit expected errors",
+        "summary": "Used named exceptions for validation, missing IDs, and corrupt JSON, with user-friendly CLI error presentation."
+      },
+      {
+        "id": "dec-032",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/review.md",
+          "anchor": "Positive findings",
+          "line_range": [
+            12,
+            31
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "cli"
+        ],
+        "title": "Useful test seams",
+        "summary": "Provided `run(argv)` for direct CLI tests and used `tmp_path` for shared fixtures, isolating tests from the real data directory."
+      },
+      {
+        "id": "dec-033",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/review.md",
+          "anchor": "Positive findings",
+          "line_range": [
+            12,
+            31
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "dependencies"
+        ],
+        "title": "No runtime dependencies",
+        "summary": "Relied solely on the standard library to keep installation and dependency maintenance minimal."
+      },
+      {
+        "id": "dec-034",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Testing strategy",
+          "line_range": [
+            1,
+            2
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "isolation"
+        ],
+        "title": "Test Layer Separation",
+        "summary": "Tests should verify observable behavior at the layer that owns it, keeping filesystem effects isolated from a user's real expenses."
+      },
+      {
+        "id": "dec-035",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Goals",
+          "line_range": [
+            3,
+            9
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "regression",
+          "coverage"
+        ],
+        "title": "Regression Coverage",
+        "summary": "Regression coverage should preserve the JSON-backed workflow, exact money handling, filter semantics, CSV shape, and CLI error conventions."
+      },
+      {
+        "id": "dec-036",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Service (`tests/test_service.py`)",
+          "line_range": [
+            12,
+            27
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "service"
+        ],
+        "title": "Service Fixture Usage",
+        "summary": "Use the `service` fixture, backed by `tmp_path`, to exercise business rules without depending on the default data file."
+      },
+      {
+        "id": "dec-037",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Storage (`tests/test_storage.py`)",
+          "line_range": [
+            28,
+            37
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "testing"
+        ],
+        "title": "Storage Layer Isolation",
+        "summary": "Verify JSON persistence independently, avoiding tests against `data/expenses.json` and keeping all paths under `tmp_path`."
+      },
+      {
+        "id": "dec-038",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "CLI (`tests/test_cli.py`)",
+          "line_range": [
+            38,
+            50
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "testing"
+        ],
+        "title": "CLI Testing Approach",
+        "summary": "Use `run([...])` with the fixture's `--file` option to exercise argument routing, output, and exit codes without a subprocess."
+      },
+      {
+        "id": "dec-039",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "CLI (`tests/test_cli.py`)",
+          "line_range": [
+            38,
+            50
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "csv",
+          "testing"
+        ],
+        "title": "CSV Testing Strategy",
+        "summary": "Parse CSV output using Python's `csv.DictReader` rather than comparing hand-built CSV lines."
+      },
+      {
+        "id": "dec-040",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Test data and isolation",
+          "line_range": [
+            51,
+            61
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "data"
+        ],
+        "title": "Test Data Creation",
+        "summary": "Create data with `service.add` or CLI `add` and fixed `date` values to avoid dependence on the current date."
+      },
+      {
+        "id": "dec-041",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Test data and isolation",
+          "line_range": [
+            51,
+            61
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "dependencies"
+        ],
+        "title": "No Third-Party Dependencies",
+        "summary": "Do not add third-party runtime dependencies to support testing."
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule-001",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "architecture",
+          "cli",
+          "storage"
+        ],
+        "rule": "שכבות מופרדות: `cli.py` אחראי רק על ניתוח ארגומנטים והדפסה. לוגיקה עסקית נכנסת ל-`service.py`. גישה לקובץ נעשית רק ב-`storage.py`. אסור לקרוא או לכתוב JSON מתוך ה-CLI או ה-service ישירות.",
+        "scope": "code",
+        "notes": ""
+      },
+      {
+        "id": "rule-002",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "money",
+          "storage"
+        ],
+        "rule": "כסף ב-`Decimal` בלבד. אין להשתמש ב-`float` לסכומים. סכומים מעוגלים לשתי ספרות (`parse_amount`) ונשמרים ב-JSON כמחרוזת (`\"12.30\"`).",
+        "scope": "code",
+        "notes": ""
+      },
+      {
+        "id": "rule-003",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "errors",
+          "cli"
+        ],
+        "rule": "שגיאות צפויות הן חריגות ייעודיות: `ValidationError`, `ExpenseNotFoundError` ו-`StorageError`. ה-CLI תופס רק אותן, מדפיס `Error: ...` ל-stderr ומחזיר קוד יציאה 1. אין לתפוס `Exception` כללי.",
+        "scope": "code",
+        "notes": ""
+      },
+      {
+        "id": "rule-004",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "dependencies"
+        ],
+        "rule": "אין תלויות זמן ריצה. רק הספרייה הסטנדרטית. תלויות פיתוח נוספות עם `uv add --dev <pkg>`.",
+        "scope": "dependencies",
+        "notes": ""
+      },
+      {
+        "id": "rule-005",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "ids"
+        ],
+        "rule": "מזהים לא ממוחזרים. `next_id` נשמר בקובץ וגדל תמיד, גם אחרי מחיקה.",
+        "scope": "storage",
+        "notes": ""
+      },
+      {
+        "id": "rule-006",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage"
+        ],
+        "rule": "כתיבה אטומית. כל שמירה עוברת דרך `JsonStorage.save` (קובץ זמני ואז `os.replace`).",
+        "scope": "storage",
+        "notes": ""
+      },
+      {
+        "id": "rule-007",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "data",
+          "categories"
+        ],
+        "rule": "קטגוריות מנורמלות לאותיות קטנות ובלי רווחים בקצוות.",
+        "scope": "data",
+        "notes": ""
+      },
+      {
+        "id": "rule-008",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "style"
+        ],
+        "rule": "סגנון: type hints בכל פונקציה ציבורית, `from __future__ import annotations`, docstring קצר לכל מודול. שמות קוד, הודעות ופלט CLI באנגלית.",
+        "scope": "code",
+        "notes": ""
+      },
+      {
+        "id": "rule-009",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing"
+        ],
+        "rule": "בדיקות: כל שינוי התנהגות מלווה בבדיקה ב-`tests/`. בדיקות משתמשות ב-`tmp_path` ולעולם לא נוגעות ב-`data/` האמיתי. לפני סיום משימה חובה להריץ `uv run pytest` ולוודא שכל הבדיקות עוברות.",
+        "scope": "tests",
+        "notes": ""
+      },
+      {
+        "id": "rule-010",
+        "source": {
+          "tool": "claude",
+          "file": "CLAUDE.md",
+          "anchor": "כללי קוד",
+          "line_range": [
+            75,
+            86
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "documentation"
+        ],
+        "rule": "תיעוד: שינוי משמעותי מחייב עדכון של `docs/claude/dev-log.md`. החלטת תכנון חדשה נרשמת ב-`decisions.md`. מודול חדש מתועד ב-`architecture.md`.",
+        "scope": "docs",
+        "notes": ""
+      },
+      {
+        "id": "rule-011",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/architecture.md",
+          "anchor": "סקירה כללית",
+          "line_range": [
+            5,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "interface"
+        ],
+        "rule": "New storage implementations must maintain the same load()/save() interface.",
+        "scope": "storage",
+        "notes": ""
+      },
+      {
+        "id": "rule-012",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/architecture.md",
+          "anchor": "תיאור המודולים",
+          "line_range": [
+            66,
+            67
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "validation",
+          "errors"
+        ],
+        "rule": "All user input validation errors must raise ValidationError.",
+        "scope": "service",
+        "notes": ""
+      },
+      {
+        "id": "rule-013",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/architecture.md",
+          "anchor": "בדיקות",
+          "line_range": [
+            114,
+            124
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "isolation"
+        ],
+        "rule": "Tests must not interact with the real data/ directory.",
+        "scope": "tests",
+        "notes": ""
+      },
+      {
+        "id": "rule-014",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Development rules",
+          "line_range": [
+            29,
+            48
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "general",
+          "changes"
+        ],
+        "rule": "Make small, focused changes and preserve existing behavior unless a requirement explicitly changes it.",
+        "scope": "code",
+        "notes": ""
+      },
+      {
+        "id": "rule-015",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Development rules",
+          "line_range": [
+            29,
+            48
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "typing",
+          "formatting",
+          "cli"
+        ],
+        "rule": "Keep public functions typed, use `from __future__ import annotations`, follow existing naming and formatting, and keep CLI messages in English.",
+        "scope": "code",
+        "notes": ""
+      },
+      {
+        "id": "rule-016",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Development rules",
+          "line_range": [
+            29,
+            48
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "categories",
+          "data"
+        ],
+        "rule": "Normalize categories to lowercase and trim surrounding whitespace.",
+        "scope": "data",
+        "notes": ""
+      },
+      {
+        "id": "rule-017",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Development rules",
+          "line_range": [
+            29,
+            48
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "ids",
+          "data"
+        ],
+        "rule": "Preserve identifiers as monotonic and never reuse a deleted ID.",
+        "scope": "data",
+        "notes": ""
+      },
+      {
+        "id": "rule-018",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Development rules",
+          "line_range": [
+            29,
+            48
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "behavior"
+        ],
+        "rule": "Add focused tests for changed behavior, including meaningful boundary and error cases. Prefer testing behavior through the existing public service and `run(argv)` interfaces.",
+        "scope": "tests",
+        "notes": ""
+      },
+      {
+        "id": "rule-019",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Development rules",
+          "line_range": [
+            29,
+            48
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "dependencies",
+          "uv"
+        ],
+        "rule": "Do not add runtime dependencies without a clear requirement. If a development dependency is needed, manage it with `uv`.",
+        "scope": "dependencies",
+        "notes": ""
+      },
+      {
+        "id": "rule-020",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Development rules",
+          "line_range": [
+            29,
+            48
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "documentation",
+          "decisions"
+        ],
+        "rule": "Update relevant usage and architecture documentation. Record significant work in `docs/claude/dev-log.md` and the Copilot task log in `docs/copilot/dev-log.md`; document new design decisions in `docs/claude/decisions.md`.",
+        "scope": "docs",
+        "notes": ""
+      },
+      {
+        "id": "rule-021",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Development rules",
+          "line_range": [
+            29,
+            48
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "uv"
+        ],
+        "rule": "Run `uv run pytest` before completing a code change. Report the actual command and result; do not claim tests passed without running them.",
+        "scope": "testing",
+        "notes": ""
+      },
+      {
+        "id": "rule-022",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/feature-export.md",
+          "anchor": "Implementation boundaries",
+          "line_range": [
+            74,
+            84
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "csv",
+          "schema",
+          "testing"
+        ],
+        "rule": "If the Expense schema changes, update the export and its tests explicitly.",
+        "scope": "code, tests",
+        "notes": ""
+      },
+      {
+        "id": "rule-023",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Service (`tests/test_service.py`)",
+          "line_range": [
+            12,
+            27
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "service"
+        ],
+        "rule": "Service tests should not assert CLI presentation or CSV quoting.",
+        "scope": "tests",
+        "notes": ""
+      },
+      {
+        "id": "rule-024",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Storage (`tests/test_storage.py`)",
+          "line_range": [
+            28,
+            37
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "csv"
+        ],
+        "rule": "CSV generation does not belong in the JSON storage layer, so CSV tests should not be added to `test_storage.py`.",
+        "scope": "tests",
+        "notes": ""
+      },
+      {
+        "id": "rule-025",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Test data and isolation",
+          "line_range": [
+            51,
+            61
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "storage"
+        ],
+        "rule": "Use `tmp_path` for both JSON source files and CSV destinations in tests.",
+        "scope": "tests",
+        "notes": ""
+      },
+      {
+        "id": "rule-026",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Test data and isolation",
+          "line_range": [
+            51,
+            61
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "data"
+        ],
+        "rule": "Keep fixtures small and choose neighboring dates to make inclusive and exclusive boundary mistakes visible.",
+        "scope": "tests",
+        "notes": ""
+      },
+      {
+        "id": "rule-027",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Test data and isolation",
+          "line_range": [
+            51,
+            61
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "csv"
+        ],
+        "rule": "Include descriptions that contain delimiters (e.g., a comma) so CSV quoting is tested through the standard parser.",
+        "scope": "tests",
+        "notes": ""
+      },
+      {
+        "id": "rule-028",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Running tests",
+          "line_range": [
+            62,
+            73
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "validation"
+        ],
+        "rule": "The full test suite is the required final validation after a behavior change.",
+        "scope": "tests",
+        "notes": ""
+      }
+    ],
+    "warnings": [
+      {
+        "id": "warn-001",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/architecture.md",
+          "anchor": "פורמט קובץ הנתונים",
+          "line_range": [
+            42,
+            65
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "ids"
+        ],
+        "area": "storage",
+        "message": "Manually editing the data file can corrupt next_id; the system attempts to recover but may not always succeed.",
+        "severity": "medium"
+      },
+      {
+        "id": "warn-002",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/architecture.md",
+          "anchor": "תיאור המודולים",
+          "line_range": [
+            66,
+            67
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "ids",
+          "deletion"
+        ],
+        "area": "ids",
+        "message": "Deleted expense IDs are not reused, which could lead to ID exhaustion in long-running instances.",
+        "severity": "low"
+      },
+      {
+        "id": "warn-003",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/decisions.md",
+          "anchor": "8. קובץ נתונים ניתן להגדרה (`--file` ו-`EXPENSES_FILE`)",
+          "line_range": [
+            75,
+            84
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "cli"
+        ],
+        "area": "storage",
+        "message": "הרצה מתיקייה אחרת בלי הגדרה תיצור `data/expenses.json` חדש באותה תיקייה.",
+        "severity": "low"
+      },
+      {
+        "id": "warn-004",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/dev-log.md",
+          "anchor": "שלב 5: שכבת האחסון (`storage.py`)",
+          "line_range": [
+            37,
+            45
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "ids",
+          "json"
+        ],
+        "area": "storage",
+        "message": "Do not manually modify the `next_id` field in the JSON file, as it may lead to ID recycling.",
+        "severity": "high"
+      },
+      {
+        "id": "warn-005",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/dev-log.md",
+          "anchor": "שלב 8: תיקיית נתונים ו-`.gitignore`",
+          "line_range": [
+            59,
+            62
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "git",
+          "data",
+          "security"
+        ],
+        "area": "data",
+        "message": "Financial data files in `data/` are excluded from Git to prevent accidental exposure of personal information.",
+        "severity": "medium"
+      },
+      {
+        "id": "warn-006",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/usage.md",
+          "anchor": "פתרון בעיות",
+          "line_range": [
+            198,
+            209
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "json"
+        ],
+        "area": "data file",
+        "message": "Do not edit the JSON data file manually, as it may become corrupted and unrecoverable.",
+        "severity": "high"
+      },
+      {
+        "id": "warn-007",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/usage.md",
+          "anchor": "פתרון בעיות",
+          "line_range": [
+            198,
+            209
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "money",
+          "cli"
+        ],
+        "area": "expense amounts",
+        "message": "Negative amounts are not supported; use the delete command instead.",
+        "severity": "low"
+      },
+      {
+        "id": "warn-008",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/usage.md",
+          "anchor": "פתרון בעיות",
+          "line_range": [
+            198,
+            209
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "cli"
+        ],
+        "area": "file path",
+        "message": "Running the tool from a different directory can create a new data file, leading to data loss.",
+        "severity": "medium"
+      },
+      {
+        "id": "warn-009",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "json"
+        ],
+        "area": "storage",
+        "message": "Preserve the atomic-write behavior in `storage.py` to avoid data corruption.",
+        "severity": "high"
+      },
+      {
+        "id": "warn-010",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "money",
+          "models"
+        ],
+        "area": "money",
+        "message": "Do not introduce `float` arithmetic for monetary values to avoid precision issues.",
+        "severity": "high"
+      },
+      {
+        "id": "warn-011",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "storage"
+        ],
+        "area": "tests",
+        "message": "Do not read or write the real `data/` directory in tests to avoid affecting actual data.",
+        "severity": "medium"
+      },
+      {
+        "id": "warn-012",
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "Architecture",
+          "line_range": [
+            12,
+            28
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "errors"
+        ],
+        "area": "cli",
+        "message": "Do not catch broad `Exception` in `cli.py` to ensure clear error reporting.",
+        "severity": "medium"
+      },
+      {
+        "id": "warn-013",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/feature-export.md",
+          "anchor": "Export command",
+          "line_range": [
+            35,
+            73
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "csv",
+          "file-handling"
+        ],
+        "area": "CSV export",
+        "message": "The export command replaces an existing file at the destination path without warning.",
+        "severity": "medium"
+      },
+      {
+        "id": "warn-014",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "CLI (`tests/test_cli.py`)",
+          "line_range": [
+            38,
+            50
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "testing"
+        ],
+        "area": "CLI",
+        "message": "Test a destination that cannot be created to ensure the CLI reports failure instead of success.",
+        "severity": "medium"
+      },
+      {
+        "id": "warn-015",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "CLI (`tests/test_cli.py`)",
+          "line_range": [
+            38,
+            50
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "testing"
+        ],
+        "area": "CLI",
+        "message": "Test a path containing a null character to cover invalid-path errors passed through the same user-facing error contract.",
+        "severity": "medium"
+      },
+      {
+        "id": "warn-016",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/testing.md",
+          "anchor": "Storage (`tests/test_storage.py`)",
+          "line_range": [
+            28,
+            37
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "storage",
+          "testing"
+        ],
+        "area": "Storage",
+        "message": "Do not test against `data/expenses.json`; keep all paths under `tmp_path`.",
+        "severity": "high"
+      }
+    ],
+    "changes": [
+      {
+        "id": "chg-001",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/dev-log.md",
+          "anchor": "שלב 2: אתחול הפרויקט עם uv",
+          "line_range": [
+            18,
+            25
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "project",
+          "uv",
+          "structure"
+        ],
+        "component": "project structure",
+        "change_type": "added",
+        "description": "Initialized project with `uv init`, creating `src/`, `pyproject.toml`, and other essential files."
+      },
+      {
+        "id": "chg-002",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/dev-log.md",
+          "anchor": "שלב 7: ממשק שורת הפקודה (`cli.py`, `__main__.py`)",
+          "line_range": [
+            50,
+            58
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "commands",
+          "argparse"
+        ],
+        "component": "cli",
+        "change_type": "added",
+        "description": "Implemented CLI commands `add`, `list`, `delete`, and `summary` with argparse and global `--file` flag."
+      },
+      {
+        "id": "chg-003",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/dev-log.md",
+          "anchor": "2026-12-09 — סינון תאריכים וייצוא CSV",
+          "line_range": [
+            127,
+            128
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "csv",
+          "export"
+        ],
+        "component": "export command",
+        "change_type": "added",
+        "description": "Added `export` command to generate CSV files with filtered expense data."
+      },
+      {
+        "id": "chg-004",
+        "source": {
+          "tool": "claude",
+          "file": "docs/claude/dev-log.md",
+          "anchor": "2026-12-09 — סינון תאריכים וייצוא CSV",
+          "line_range": [
+            127,
+            128
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "filtering",
+          "dates"
+        ],
+        "component": "date filtering",
+        "change_type": "added",
+        "description": "Added `--from-date` and `--to-date` flags to filter expenses by date range."
+      },
+      {
+        "id": "chg-005",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Implementation",
+          "line_range": [
+            17,
+            33
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "filtering",
+          "service"
+        ],
+        "component": "ExpenseService.list",
+        "change_type": "modified",
+        "description": "Added inclusive start_date and end_date criteria, composable with existing filters."
+      },
+      {
+        "id": "chg-006",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Implementation",
+          "line_range": [
+            17,
+            33
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "filtering"
+        ],
+        "component": "list command",
+        "change_type": "modified",
+        "description": "Added --from-date and --to-date options."
+      },
+      {
+        "id": "chg-007",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Implementation",
+          "line_range": [
+            17,
+            33
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "csv",
+          "export"
+        ],
+        "component": "export command",
+        "change_type": "added",
+        "description": "Added export PATH command with category, month, and date-range filters."
+      },
+      {
+        "id": "chg-008",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Implementation",
+          "line_range": [
+            17,
+            33
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "csv",
+          "export"
+        ],
+        "component": "CSV output",
+        "change_type": "added",
+        "description": "Implemented CSV output using csv.DictWriter with UTF-8, explicit columns, ISO dates, and exact Decimal strings."
+      },
+      {
+        "id": "chg-009",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Implementation",
+          "line_range": [
+            17,
+            33
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "error-handling",
+          "export"
+        ],
+        "component": "export error handling",
+        "change_type": "added",
+        "description": "Added explicit export-write error reporting, including nonzero command result for failures."
+      },
+      {
+        "id": "chg-010",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Implementation",
+          "line_range": [
+            17,
+            33
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "testing",
+          "cli",
+          "csv"
+        ],
+        "component": "tests",
+        "change_type": "added",
+        "description": "Added focused service and CLI tests for filters, CSV content, and filesystem/path failures."
+      },
+      {
+        "id": "chg-011",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Documentation",
+          "line_range": [
+            34,
+            42
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "docs",
+          "conventions"
+        ],
+        "component": ".github/copilot-instructions.md",
+        "change_type": "added",
+        "description": "Created repository conventions and validation expectations document."
+      },
+      {
+        "id": "chg-012",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Documentation",
+          "line_range": [
+            34,
+            42
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "docs",
+          "export"
+        ],
+        "component": "docs/copilot/feature-export.md",
+        "change_type": "added",
+        "description": "Created feature documentation for export functionality."
+      },
+      {
+        "id": "chg-013",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Documentation",
+          "line_range": [
+            34,
+            42
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "docs"
+        ],
+        "component": "docs/copilot/review.md",
+        "change_type": "added",
+        "description": "Created review documentation."
+      },
+      {
+        "id": "chg-014",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/dev-log.md",
+          "anchor": "Documentation",
+          "line_range": [
+            34,
+            42
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "docs",
+          "testing"
+        ],
+        "component": "docs/copilot/testing.md",
+        "change_type": "added",
+        "description": "Created testing documentation."
+      },
+      {
+        "id": "chg-015",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/feature-export.md",
+          "anchor": "Filtering behavior",
+          "line_range": [
+            10,
+            34
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "filtering"
+        ],
+        "component": "CLI",
+        "change_type": "added",
+        "description": "Added date range filtering options (--from-date, --to-date) to the list command."
+      },
+      {
+        "id": "chg-016",
+        "source": {
+          "tool": "copilot",
+          "file": "docs/copilot/feature-export.md",
+          "anchor": "Export command",
+          "line_range": [
+            35,
+            73
+          ]
+        },
+        "observed_at": "2026-12-09",
+        "tags": [
+          "cli",
+          "csv"
+        ],
+        "component": "CLI",
+        "change_type": "added",
+        "description": "Added export command to generate standards-compliant CSV files from filtered expenses."
+      }
+    ]
+  }
+}
