@@ -2,11 +2,11 @@
 
 import gradio as gr
 
-from rag_with_llamaindex_project_2.rag import answer
+from rag_with_llamaindex_project_2.workflow import run_workflow
 
 
-def chat(message: str, history: list) -> str:
-    return answer(message)
+async def chat(message: str, history: list) -> str:
+    return await run_workflow(message)
 
 
 demo = gr.ChatInterface(

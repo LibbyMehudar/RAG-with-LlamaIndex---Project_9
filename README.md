@@ -63,3 +63,19 @@ uv run app.py      # http://127.0.0.1:7860
    and a prompt that answers in the question's language and cites tool + file.
 
 > Note: a Cohere **Trial** key is limited to 10 calls/minute. One question uses about 3 calls.
+
+## Stage B — Event-driven Workflow
+
+`src/rag_with_llamaindex_project_2/workflow.py` rewrites the stage A pipeline as a
+LlamaIndex `Workflow`. `app.py` now runs the workflow.
+
+Steps: `validate_input → retrieve → rerank → evaluate → (rewrite_query → retrieve …) → synthesize`
+
+- Validations: empty / too short / too long question, no results, low confidence
+  (top rerank score < 0.5).
+- Routing: on no results or low confidence, the LLM writes a new query from a different
+  angle (once); results of both searches are merged. If confidence is still low the answer
+  is returned with a warning.
+- State (`RAGState`, typed): original question, rewrite counter, queries tried.
+
+Design discussion (steps, LLM vs. code, State vs. Event): [docs/workflow-design.md](docs/workflow-design.md).
