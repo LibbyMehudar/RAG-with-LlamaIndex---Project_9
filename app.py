@@ -1,0 +1,24 @@
+"""Gradio chat over the Project_2 documentation."""
+
+import gradio as gr
+
+from rag_with_llamaindex_project_2.rag import answer
+
+
+def chat(message: str, history: list) -> str:
+    return answer(message)
+
+
+demo = gr.ChatInterface(
+    fn=chat,
+    title="RAG על תיעוד Project_2",
+    description="שאלות על קבצי ה-md של Claude Code ו-Copilot בפרויקט expense-tracker",
+    examples=[
+        "איך מתקינים את המערכת?",
+        "למה הסכומים נשמרים כ-Decimal?",
+        "מה ההנחיות של Copilot לגבי בדיקות?",
+    ],
+)
+
+if __name__ == "__main__":
+    demo.launch()
