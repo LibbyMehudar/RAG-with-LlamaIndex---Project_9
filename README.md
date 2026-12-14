@@ -32,6 +32,9 @@ uv sync
 uv run prepare.py    # load, chunk, embed and index the md files in Pinecone
 uv run extract.py    # extract decisions / rules / warnings / changes to data/extracted.json
 uv run app.py        # chat UI at http://127.0.0.1:7860
+
+# later, after the md files change:
+uv run sync.py       # re-index / re-extract only the files that changed
 ```
 
 ## Workflow diagram
@@ -102,11 +105,12 @@ uv sync
 uv run prepare.py
 ```
 
-1. **Loading** — `SimpleDirectoryReader` per tool.
+1. **Loading** — `SimpleDirectoryReader`, one file at a time (file list per tool in `sources.py`).
 2. **Chunking** — `MarkdownNodeParser` (one node per section) then `SentenceSplitter` (1024 / 100).
 3. **Embedding** — Cohere `embed-multilingual-v3.0` (the docs are mostly Hebrew; 1024 dims).
 4. **VectorStoreIndex** + **Pinecone** — index `first`, namespace `project-2-docs`.
-   Old vectors in the namespace are deleted first, so re-running does not duplicate.
+   `prepare.py` is a full rebuild: old vectors in the namespace are deleted first.
+   The pipeline code is in `src/rag_with_llamaindex_project_2/indexing.py`.
 
 Metadata on every chunk: `source_tool`, `file_name`, `file_path`, `last_modified`,
 `section_title`, `header_path`.
@@ -175,3 +179,55 @@ uv run extract.py      # ~2 minutes (trial key: 7s between LLM calls)
   and line ranges as sources.
 
 Every answer shows which route was used.
+
+## Keeping the index in sync with the md files — `sync.py`
+
+The md files keep changing while the AI tools work. Rebuilding everything each time
+costs many API calls (every chunk is embedded again, every file goes through the LLM),
+so `sync.py` only handles what changed.
+
+```bash
+uv run sync.py               # sync once: Pinecone index + extracted.json
+uv run sync.py --dry-run     # show what changed, no API calls
+uv run sync.py --watch 60    # keep running, check every 60 seconds
+uv run sync.py --only index  # or --only extraction
+uv run sync.py --full        # rebuild everything
+```
+
+How it works (`src/rag_with_llamaindex_project_2/sync.py`):
+
+1. **Detect changes:** the sha256 hash of every md file is compared with the hash
+   recorded the last time the file was processed. Each file is added, modified,
+   deleted or unchanged. Hashes, not modification times, so saving a file without
+   changing it costs nothing.
+2. **Vector index:** `data/index_manifest.json` records, per file, its hash and the ids of
+   its vectors in Pinecone.
+   - added / modified: the file is chunked and embedded again. Ids are deterministic
+     (`<file key>#<file key>-<chunk number>`), so a modified file overwrites its own
+     vectors. If it got shorter, the leftover chunks are deleted.
+   - deleted: its vectors are deleted by id.
+3. **Structured data:** `extracted.json` already holds every file's hash (`sources`).
+   - added / modified: one LLM extraction call for that file. Its old items are replaced.
+     Items of other files keep their ids, and new items get new ids (never reused).
+   - deleted: its items are removed.
+4. **Validations:**
+   - A missing docs folder (for example a wrong `SOURCE_PROJECT_DIR`) stops the run
+     instead of being treated as "all files deleted".
+   - With no manifest, a broken one, or a different index / namespace / embedding model /
+     project folder, a partial update is not safe, so a full rebuild runs.
+   - Both files are saved after every source file. If a run stops in the middle (network,
+     rate limit), the next run sees the old hash and processes that file again. If the LLM
+     call fails, the file's old items are kept.
+
+The app reads `extracted.json` on every question and Pinecone is remote, so a sync
+takes effect in the running app with no restart.
+
+## Tests
+
+```bash
+uv run pytest
+```
+
+`tests/test_sync.py` checks the sync offline, using a temporary project folder.
+Pinecone and the LLM are replaced by in-memory fakes; loading, chunking and the real
+`PineconeVectorStore` code run as usual.

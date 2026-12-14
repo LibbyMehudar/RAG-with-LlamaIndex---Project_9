@@ -28,3 +28,8 @@ build-backend = "uv_build"
 [tool.uv]
 # nltk (used by llama_index) refuses hardlinked files, so install packages as copies
 link-mode = "copy"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

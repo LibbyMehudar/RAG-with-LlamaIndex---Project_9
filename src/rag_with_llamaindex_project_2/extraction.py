@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import hashlib
 import re
 import time
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 
@@ -13,32 +13,23 @@ from llama_index.core import PromptTemplate
 from llama_index.core.types import PydanticProgramMode
 from llama_index.llms.cohere import Cohere
 
-from .config import COHERE_API_KEY, LLM_MODEL_NAME, PROJECT_DIR, ROOT_DIR
+from .config import COHERE_API_KEY, DATA_DIR, LLM_MODEL_NAME
 from .schema import (
     ITEM_TYPES,
     Change,
     Decision,
     FileExtraction,
+    ItemType,
     KnowledgeBase,
     Rule,
-    Source,
     SourceFile,
     SourceRef,
+    StoredItem,
     WarningItem,
 )
+from .sources import SourceFileInfo
 
-EXTRACTED_FILE = ROOT_DIR / "data" / "extracted.json"
-
-SOURCES: dict[str, dict[str, list[Path]]] = {
-    "claude": {
-        "dirs": [PROJECT_DIR / "docs" / "claude"],
-        "files": [PROJECT_DIR / "CLAUDE.md"],
-    },
-    "copilot": {
-        "dirs": [PROJECT_DIR / "docs" / "copilot"],
-        "files": [PROJECT_DIR / ".github" / "copilot-instructions.md"],
-    },
-}
+EXTRACTED_FILE = DATA_DIR / "extracted.json"
 
 SECONDS_BETWEEN_CALLS = 7  # Cohere trial key: 10 calls / minute
 
@@ -74,16 +65,6 @@ def get_extraction_llm() -> Cohere:
     )
 
 
-def list_source_files() -> list[tuple[str, Path]]:
-    result = []
-    for tool, src in SOURCES.items():
-        files = [f for f in src["files"] if f.is_file()]
-        for d in src["dirs"]:
-            files.extend(sorted(d.glob("*.md")))
-        result.extend((tool, f) for f in files)
-    return result
-
-
 def find_line_range(lines: list[str], section: str) -> tuple[int, int] | None:
     """1-based line range from the heading `section` to the line before the next heading."""
     wanted = section.strip().lstrip("#").strip().lower()
@@ -95,73 +76,70 @@ def find_line_range(lines: list[str], section: str) -> tuple[int, int] | None:
     return None
 
 
-def extract_file(llm: Cohere, tool: str, path: Path) -> FileExtraction:
-    content = path.read_text(encoding="utf-8")
+def extract_file(llm: Cohere, f: SourceFileInfo) -> FileExtraction:
+    content = f.path.read_text(encoding="utf-8")
     for attempt in range(3):
         try:
             return llm.structured_predict(
-                FileExtraction,
-                EXTRACT_PROMPT,
-                tool=tool,
-                file=str(path.relative_to(PROJECT_DIR)),
-                content=content,
+                FileExtraction, EXTRACT_PROMPT, tool=f.tool, file=f.rel, content=content
             )
         except TooManyRequestsError:
             print("  rate limit, waiting 60s...")
             time.sleep(60)
-    raise RuntimeError(f"Extraction failed for {path}")
+    raise RuntimeError(f"Extraction failed for {f.rel}")
 
 
-def build_knowledge_base() -> KnowledgeBase:
-    llm = get_extraction_llm()
-    kb = KnowledgeBase(generated_at=datetime.now().astimezone().isoformat(timespec="seconds"))
-    sources: dict[str, Source] = {}
-    counters = {t: 0 for t in ITEM_TYPES}
+def source_file_entry(f: SourceFileInfo) -> SourceFile:
+    return SourceFile(
+        path=f.rel,
+        last_modified=f.modified.isoformat(timespec="seconds"),
+        hash=f.hash,
+    )
 
-    files = list_source_files()
-    for n, (tool, path) in enumerate(files, 1):
-        rel = str(path.relative_to(PROJECT_DIR)).replace("\\", "/")
-        raw = path.read_bytes()
-        modified = datetime.fromtimestamp(path.stat().st_mtime).astimezone()
-        source = sources.setdefault(
-            tool, Source(tool=tool, root_path=str(PROJECT_DIR).replace("\\", "/"))
-        )
-        source.files.append(
-            SourceFile(
-                path=rel,
-                last_modified=modified.isoformat(timespec="seconds"),
-                hash="sha256:" + hashlib.sha256(raw).hexdigest(),
+
+def extract_file_items(
+    llm: Cohere, f: SourceFileInfo, new_id: Callable[[ItemType], str]
+) -> list[tuple[ItemType, StoredItem]]:
+    """One LLM call for one file -> stored items with id, source location and date.
+
+    `new_id(item_type)` hands out the next free id, so ids of items from other
+    files stay the same when only this file is re-extracted.
+    """
+    extracted = extract_file(llm, f)
+    lines = f.path.read_text(encoding="utf-8").splitlines()
+    result: list[tuple[ItemType, StoredItem]] = []
+    for item_type in ITEM_TYPES:
+        for item in getattr(extracted, item_type):
+            data = item.model_dump(exclude={"section", "date", "tags"})
+            stored = ITEM_CLASS[item_type](
+                **data,
+                id=new_id(item_type),
+                source=SourceRef(
+                    tool=f.tool,
+                    file=f.rel,
+                    anchor=item.section,
+                    line_range=find_line_range(lines, item.section),
+                ),
+                observed_at=_valid_date(item.date) or f.modified.date().isoformat(),
+                tags=[t.lower().strip() for t in item.tags],
             )
-        )
+            result.append((item_type, stored))
+    print("   " + ", ".join(f"{t}: {len(getattr(extracted, t))}" for t in ITEM_TYPES))
+    return result
 
-        print(f"[{n}/{len(files)}] {tool}: {rel}")
-        extracted = extract_file(llm, tool, path)
-        lines = raw.decode("utf-8").splitlines()
 
-        for item_type in ITEM_TYPES:
-            for item in getattr(extracted, item_type):
-                counters[item_type] += 1
-                data = item.model_dump(exclude={"section", "date", "tags"})
-                stored = ITEM_CLASS[item_type](
-                    **data,
-                    id=f"{ID_PREFIX[item_type]}-{counters[item_type]:03d}",
-                    source=SourceRef(
-                        tool=tool,
-                        file=rel,
-                        anchor=item.section,
-                        line_range=find_line_range(lines, item.section),
-                    ),
-                    observed_at=_valid_date(item.date) or modified.date().isoformat(),
-                    tags=[t.lower().strip() for t in item.tags],
-                )
-                getattr(kb.items, item_type).append(stored)
-        print("   " + ", ".join(f"{t}: {len(getattr(extracted, t))}" for t in ITEM_TYPES))
+def make_id_allocator(kb: KnowledgeBase) -> Callable[[ItemType], str]:
+    """Next free id per type, continuing after the highest id already in kb."""
+    counters = {}
+    for item_type in ITEM_TYPES:
+        numbers = [int(i.id.rsplit("-", 1)[1]) for i in getattr(kb.items, item_type)]
+        counters[item_type] = max(numbers, default=0)
 
-        if n < len(files):
-            time.sleep(SECONDS_BETWEEN_CALLS)
+    def new_id(item_type: ItemType) -> str:
+        counters[item_type] += 1
+        return f"{ID_PREFIX[item_type]}-{counters[item_type]:03d}"
 
-    kb.sources = list(sources.values())
-    return kb
+    return new_id
 
 
 def _valid_date(value: str | None) -> str | None:

@@ -21,6 +21,8 @@ from llama_index.vector_stores.pinecone import PineconeVectorStore  # noqa: E402
 from pinecone import Pinecone  # noqa: E402
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
+# extracted.json and index_manifest.json live here
+DATA_DIR = Path(os.getenv("DATA_DIR", ROOT_DIR / "data"))
 PROJECT_DIR = Path(
     os.getenv("SOURCE_PROJECT_DIR", r"C:\Libby School\AI Malka Brook\Project_2")
 )

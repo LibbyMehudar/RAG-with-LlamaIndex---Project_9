@@ -1,0 +1,182 @@
+{
+  "index_name": "first",
+  "namespace": "project-2-docs",
+  "embed_model": "embed-multilingual-v3.0",
+  "project_dir": "C:/Libby School/AI Malka Brook/Project_2",
+  "updated_at": "2026-12-14T17:13:25+02:00",
+  "files": {
+    "CLAUDE.md": {
+      "tool": "claude",
+      "hash": "sha256:da171d3b85ae820ac17ff26c4b4783209d84cc95d27a9b9cc0fe4f8214c68f3d",
+      "last_modified": "2026-12-09T22:53:29+02:00",
+      "vector_ids": [
+        "f2d5d10cfc503b52b#f2d5d10cfc503b52b-0000",
+        "f2d5d10cfc503b52b#f2d5d10cfc503b52b-0001",
+        "f2d5d10cfc503b52b#f2d5d10cfc503b52b-0002",
+        "f2d5d10cfc503b52b#f2d5d10cfc503b52b-0003",
+        "f2d5d10cfc503b52b#f2d5d10cfc503b52b-0004",
+        "f2d5d10cfc503b52b#f2d5d10cfc503b52b-0005",
+        "f2d5d10cfc503b52b#f2d5d10cfc503b52b-0006"
+      ]
+    },
+    "docs/claude/architecture.md": {
+      "tool": "claude",
+      "hash": "sha256:25b66420b0e7d3571c0a7e9e4bb07e796eed74856b5c8e665c66112f003cbc0d",
+      "last_modified": "2026-12-09T21:34:37+02:00",
+      "vector_ids": [
+        "f1859e79808f288d4#f1859e79808f288d4-0000",
+        "f1859e79808f288d4#f1859e79808f288d4-0001",
+        "f1859e79808f288d4#f1859e79808f288d4-0002",
+        "f1859e79808f288d4#f1859e79808f288d4-0003",
+        "f1859e79808f288d4#f1859e79808f288d4-0004",
+        "f1859e79808f288d4#f1859e79808f288d4-0005",
+        "f1859e79808f288d4#f1859e79808f288d4-0006",
+        "f1859e79808f288d4#f1859e79808f288d4-0007",
+        "f1859e79808f288d4#f1859e79808f288d4-0008",
+        "f1859e79808f288d4#f1859e79808f288d4-0009",
+        "f1859e79808f288d4#f1859e79808f288d4-0010",
+        "f1859e79808f288d4#f1859e79808f288d4-0011"
+      ]
+    },
+    "docs/claude/decisions.md": {
+      "tool": "claude",
+      "hash": "sha256:41d0f604112e951b90bfae2c75556fb065db18ebdfeb5ec967021230b71d401b",
+      "last_modified": "2026-12-09T21:34:37+02:00",
+      "vector_ids": [
+        "f7f417307408e653a#f7f417307408e653a-0000",
+        "f7f417307408e653a#f7f417307408e653a-0001",
+        "f7f417307408e653a#f7f417307408e653a-0002",
+        "f7f417307408e653a#f7f417307408e653a-0003",
+        "f7f417307408e653a#f7f417307408e653a-0004",
+        "f7f417307408e653a#f7f417307408e653a-0005",
+        "f7f417307408e653a#f7f417307408e653a-0006",
+        "f7f417307408e653a#f7f417307408e653a-0007",
+        "f7f417307408e653a#f7f417307408e653a-0008",
+        "f7f417307408e653a#f7f417307408e653a-0009",
+        "f7f417307408e653a#f7f417307408e653a-0010",
+        "f7f417307408e653a#f7f417307408e653a-0011",
+        "f7f417307408e653a#f7f417307408e653a-0012"
+      ]
+    },
+    "docs/claude/dev-log.md": {
+      "tool": "claude",
+      "hash": "sha256:b612383ce71751074e9a9a7f38697307ec16dea7a0c19305e1bb0957538e5785",
+      "last_modified": "2026-12-09T22:54:00+02:00",
+      "vector_ids": [
+        "f688dd62ab8f43691#f688dd62ab8f43691-0000",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0001",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0002",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0003",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0004",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0005",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0006",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0007",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0008",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0009",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0010",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0011",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0012",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0013",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0014",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0015",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0016",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0017",
+        "f688dd62ab8f43691#f688dd62ab8f43691-0018"
+      ]
+    },
+    "docs/claude/usage.md": {
+      "tool": "claude",
+      "hash": "sha256:515b80a120bc7be0ec938abc8c16f30b7b221688be04d76b7d559f527364ead9",
+      "last_modified": "2026-12-09T21:34:37+02:00",
+      "vector_ids": [
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0000",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0001",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0002",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0003",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0004",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0005",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0006",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0007",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0008",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0009",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0010",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0011",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0012",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0013",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0014",
+        "f2af4dcfa0647c96e#f2af4dcfa0647c96e-0015"
+      ]
+    },
+    ".github/copilot-instructions.md": {
+      "tool": "copilot",
+      "hash": "sha256:81c1538eac0ae35e9838363424c2e8d480cb1cb4d6dfac7507cfb4ed5b813154",
+      "last_modified": "2026-12-09T21:35:05+02:00",
+      "vector_ids": [
+        "f0f01752a45df9e92#f0f01752a45df9e92-0000",
+        "f0f01752a45df9e92#f0f01752a45df9e92-0001",
+        "f0f01752a45df9e92#f0f01752a45df9e92-0002",
+        "f0f01752a45df9e92#f0f01752a45df9e92-0003",
+        "f0f01752a45df9e92#f0f01752a45df9e92-0004"
+      ]
+    },
+    "docs/copilot/dev-log.md": {
+      "tool": "copilot",
+      "hash": "sha256:fca541b1a63922faf370f0ebe46ed0ac7437b66bcb507bb36ca3a28999504cf7",
+      "last_modified": "2026-12-09T22:54:00+02:00",
+      "vector_ids": [
+        "febb63bc02742d201#febb63bc02742d201-0000",
+        "febb63bc02742d201#febb63bc02742d201-0001",
+        "febb63bc02742d201#febb63bc02742d201-0002",
+        "febb63bc02742d201#febb63bc02742d201-0003",
+        "febb63bc02742d201#febb63bc02742d201-0004",
+        "febb63bc02742d201#febb63bc02742d201-0005"
+      ]
+    },
+    "docs/copilot/feature-export.md": {
+      "tool": "copilot",
+      "hash": "sha256:a56da2d635ecb6f5cce3ba8437a5dd24a4623da329bd7c7d40147da5220a2426",
+      "last_modified": "2026-12-09T21:35:05+02:00",
+      "vector_ids": [
+        "f6b0b4c1a3108661e#f6b0b4c1a3108661e-0000",
+        "f6b0b4c1a3108661e#f6b0b4c1a3108661e-0001",
+        "f6b0b4c1a3108661e#f6b0b4c1a3108661e-0002",
+        "f6b0b4c1a3108661e#f6b0b4c1a3108661e-0003",
+        "f6b0b4c1a3108661e#f6b0b4c1a3108661e-0004",
+        "f6b0b4c1a3108661e#f6b0b4c1a3108661e-0005"
+      ]
+    },
+    "docs/copilot/review.md": {
+      "tool": "copilot",
+      "hash": "sha256:d67945b78ddf251020e697a4f455e69e9ea5943475b1692dcd2d822479ee3372",
+      "last_modified": "2026-12-09T21:35:06+02:00",
+      "vector_ids": [
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0000",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0001",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0002",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0003",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0004",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0005",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0006",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0007",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0008",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0009",
+        "f581afd2fbf8ac083#f581afd2fbf8ac083-0010"
+      ]
+    },
+    "docs/copilot/testing.md": {
+      "tool": "copilot",
+      "hash": "sha256:4890619e1581dda8e1dc73c712a13f44dedea4a9718a37e0645e428a7571d1e1",
+      "last_modified": "2026-12-09T22:54:00+02:00",
+      "vector_ids": [
+        "f0e85b1b04bdf3775#f0e85b1b04bdf3775-0000",
+        "f0e85b1b04bdf3775#f0e85b1b04bdf3775-0001",
+        "f0e85b1b04bdf3775#f0e85b1b04bdf3775-0002",
+        "f0e85b1b04bdf3775#f0e85b1b04bdf3775-0003",
+        "f0e85b1b04bdf3775#f0e85b1b04bdf3775-0004",
+        "f0e85b1b04bdf3775#f0e85b1b04bdf3775-0005",
+        "f0e85b1b04bdf3775#f0e85b1b04bdf3775-0006",
+        "f0e85b1b04bdf3775#f0e85b1b04bdf3775-0007"
+      ]
+    }
+  }
+}
