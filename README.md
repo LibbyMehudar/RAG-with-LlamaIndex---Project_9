@@ -5,6 +5,70 @@ wrote for the `expense-tracker` project (`Project_2`).
 
 Stack: LlamaIndex, Cohere (embeddings, rerank, LLM), Pinecone, Gradio.
 
+## Purpose
+
+Agentic coding tools keep their own documentation as `.md` files: instructions, specs,
+plans, decisions and notes. Each tool keeps them in its own folders, and developers rarely
+read them closely.
+
+This project collects those files from several tools into one knowledge layer, so you can
+ask questions about them in a chat. It helps you:
+
+- see what the AI tools base their decisions on (rules, decisions, warnings);
+- help new developers who join the project understand what is going on.
+
+The system picks the right kind of search for each question:
+
+- **Semantic search** (Pinecone + Cohere rerank) for "how / why / explain" questions.
+- **Structured query** over items extracted from the docs (`data/extracted.json`) for
+  full lists, the most recent version of something, and time ranges, where semantic
+  search is not reliable.
+
+## Quick start
+
+```bash
+uv sync
+# create .env (see Setup below)
+uv run prepare.py    # load, chunk, embed and index the md files in Pinecone
+uv run extract.py    # extract decisions / rules / warnings / changes to data/extracted.json
+uv run app.py        # chat UI at http://127.0.0.1:7860
+```
+
+## Workflow diagram
+
+![Workflow diagram](docs/workflow-diagram.png)
+
+Interactive version: [docs/workflow-diagram.html](docs/workflow-diagram.html).
+Design discussion: [docs/workflow-design.md](docs/workflow-design.md).
+
+## Example questions
+
+The docs are mostly in Hebrew, and the agent answers in the language of the question.
+
+**Semantic path** (how / why / explain):
+
+- איך מתקינים ומריצים את המערכת?
+- למה הוחלט לשמור סכומים כ-`Decimal` ולא כ-`float`?
+- איך עובדת השמירה האטומית של קובץ הנתונים?
+- What is the layered architecture of the project?
+
+**Structured path** (lists, latest, time ranges):
+
+- תן לי רשימה של כל ההחלטות הטכניות שהתקבלו בפרויקט.
+- אילו אזהרות ברמת חומרה גבוהה קיימות?
+- אילו שינויים נעשו בשבוע האחרון?
+- מה הכללים שהוגדרו לגבי בדיקות?
+- List all the rules that Copilot was given.
+
+**Validation examples:**
+
+- An empty or very short question is rejected before any API call.
+- A question with no matching items in the structured data falls back to semantic search.
+- A question with weak matches gets a second search with a rewritten query, and the answer
+  is marked as low confidence if the match is still weak.
+
+Every answer shows which path was used and its sources (tool, file, section / line range).
+
 ## Sources
 
 | source_tool | files |
